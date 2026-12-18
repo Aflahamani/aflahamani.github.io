@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aflah Amani | Robotics portfolio</title>
+<meta name="description" content="Robotics and embedded systems projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#061018;--panel:#0b1a25;--line:#1b3141;--text:#d8e6ef;--mute:#86a0b2;--cyan:#42d9ff;--amber:#ffb347;--ok:#5be3a1;
+--head:"Chakra Petch",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--bg);color:var(--text);font:400 1rem/1.6 var(--body);
+background-image:linear-gradient(rgba(66,217,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(66,217,255,.04) 1px,transparent 1px);background-size:48px 48px}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;background:rgba(6,16,24,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px}
+.brand{font:700 1.15rem var(--head);color:var(--cyan);text-decoration:none;letter-spacing:.04em}
+nav ul{display:flex;gap:20px;list-style:none;padding:0;overflow-x:auto}
+nav a{color:var(--mute);text-decoration:none;font:500 .9rem var(--head)}
+nav ul a:hover{color:var(--text)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center;padding:56px 20px 72px}
+h1{font:700 clamp(2.4rem,5.5vw,4rem)/1.05 var(--head)}
+.role{color:var(--cyan);font:500 1.1rem var(--head);margin:14px 0 18px}
+.lead{color:var(--mute);max-width:46ch}
+.btns{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn{font:500 .95rem var(--head);padding:11px 20px;border:1px solid var(--cyan);color:var(--cyan);text-decoration:none;background:none;cursor:pointer;border-radius:3px}
+.btn:hover{background:rgba(66,217,255,.12)}
+.btn.fill{background:var(--cyan);color:#04121a}
+.btn.fill:hover{background:#7fe6ff}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.simhead,.ctl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:10px 14px;font:500 .85rem var(--head);color:var(--mute)}
+.simhead{justify-content:space-between;border-bottom:1px solid var(--line)}
+.simhead b{color:var(--text);font-weight:500;font-variant-numeric:tabular-nums}
+.ctl{border-top:1px solid var(--line)}
+.ctl small{margin-left:auto;font:400 .8rem var(--body)}
+canvas{display:block;width:100%;aspect-ratio:24/15;cursor:crosshair;touch-action:manipulation}
+.chip{font:500 .85rem var(--head);padding:6px 12px;border:1px solid var(--line);background:none;color:var(--mute);border-radius:3px;cursor:pointer}
+.chip:hover{color:var(--text);border-color:var(--mute)}
+.chip[aria-pressed=true]{background:var(--cyan);border-color:var(--cyan);color:#04121a}
+section{padding:72px 0;border-top:1px solid var(--line)}
+h2{font:700 1.9rem var(--head);margin-bottom:28px}
+.about{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:56px;align-items:center}
+.about p{max-width:58ch;color:var(--mute);margin-bottom:14px}
+[hidden]{display:none!important}
+#chips:empty{display:none}
+.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.group{padding:20px}
+.group h3{font:700 1.1rem var(--head)}
+.group .sub{color:var(--mute);font-size:.85rem}
+.group .stack{margin-top:14px;padding-top:0}
+.idwrap{width:min(100%,340px);justify-self:center;text-align:center}
+.flip{perspective:1200px}
+.idcard{position:relative;aspect-ratio:5/8.6;transform-style:preserve-3d;transition:transform .7s;cursor:pointer}
+.idcard.back{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;overflow:hidden;border-radius:22px;padding:22px 24px;display:flex;flex-direction:column;backface-visibility:hidden;-webkit-backface-visibility:hidden;text-align:left;color:#2a1d00;background:linear-gradient(135deg,#f6dd8f 0%,#d9a826 32%,#b98a12 50%,#e9c660 78%,#f8e3a0 100%);box-shadow:inset 0 0 0 1px rgba(255,236,170,.5),0 18px 50px rgba(255,190,40,.16)}
+.rear{transform:rotateY(180deg)}
+.idhead{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid rgba(42,29,0,.25);font:700 .8rem var(--head);letter-spacing:.12em}
+.photo{position:relative;width:56%;aspect-ratio:4/5;margin:18px auto 0;background:#0b141c;overflow:hidden;clip-path:polygon(0 0,100% 0,100% 92%,92% 100%,0 100%)}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;cursor:pointer;filter:grayscale(1) contrast(1.15)}
+.photo::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px)}
+.add{position:absolute;inset:0;z-index:3;display:grid;place-content:center;justify-items:center;gap:6px;border:0;background:#0b141c;color:#e9c660;font:500 .8rem var(--head);cursor:pointer}
+.scan{position:absolute;left:0;right:0;top:0;height:2px;z-index:4;pointer-events:none;background:#ffd93d;box-shadow:0 0 8px #ffd93d;animation:scan 3.2s ease-in-out infinite alternate}
+@keyframes scan{to{top:calc(100% - 2px)}}
+.badge{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:4;pointer-events:none;white-space:nowrap;background:rgba(6,16,24,.85);color:#ffd93d;font:700 .58rem var(--head);letter-spacing:.14em;padding:4px 10px;border-radius:99px}
+.fld{margin-top:12px}
+.fld small{display:block;font:500 .6rem var(--head);letter-spacing:.16em;color:rgba(42,29,0,.8)}
+.fld b{font:700 .95rem var(--head)}
+.idname{font:700 1.3rem var(--head);letter-spacing:.04em}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.bars{display:flex;gap:2px;height:28px;margin-top:auto}
+.bars i{display:block;background:#2a1d00}
+.idlinks{list-style:none;padding:0;margin-top:auto;display:grid;gap:6px}
+.idlinks a{color:#2a1d00;font:700 .85rem var(--head);word-break:break-all}
+.hint{margin-top:16px;background:none;border:0;cursor:pointer;color:var(--mute);font:500 .8rem var(--head);letter-spacing:.14em}
+.hint:hover{color:var(--text)}
+@media(prefers-reduced-motion:reduce){.scan{animation:none;top:50%}.idcard{transition:none}}
+#chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{padding:20px;display:flex;flex-direction:column;gap:10px}
+.card h3{font:700 1.15rem var(--head)}
+.cat{color:var(--cyan);font:500 .85rem var(--head)}
+.card p{color:var(--mute);font-size:.95rem}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.stack span{font-size:.78rem;border:1px solid var(--line);padding:2px 8px;border-radius:3px}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.contact p{color:var(--mute);max-width:44ch;margin-bottom:18px}
+.links{list-style:none;padding:0;display:grid;gap:8px}
+.links a{color:var(--cyan);text-decoration:none;font:500 1rem var(--head)}
+.links a:hover{text-decoration:underline}
+form{padding:20px;display:grid;gap:14px}
+label{display:grid;gap:6px;font:500 .85rem var(--head);color:var(--mute)}
+input,textarea{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:3px;padding:10px;font-family:var(--body)}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:.85rem}
+@media(max-width:900px){.hero,.contact,.about{grid-template-columns:1fr}.hero{gap:32px;padding-top:36px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+ <a class="brand" id="brand" href="#top">AA</a>
+ <ul><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li></ul>
+</div></nav>
+
+<header class="wrap hero" id="top">
+ <div>
+  <h1 id="name">Aflah Amani</h1>
+  <p class="role" id="role"></p>
+  <p class="lead" id="lead"></p>
+  <div class="btns"><a class="btn fill" href="#projects">See projects</a><a class="btn" href="#contact">Get in touch</a></div>
+ </div>
+ <div class="panel">
+  <div class="simhead"><span>Navigation sandbox</span>
+   <span>x <b id="rx">0</b> &nbsp;y <b id="ry">0</b> &nbsp;yaw <b id="rt">0</b> rad &nbsp;<b id="rs">idle</b></span></div>
+  <canvas id="sim" role="img" aria-label="Simulated robot navigating a grid of obstacles. Click a cell to set its goal."></canvas>
+  <div class="ctl">
+   <button class="chip" id="bAuto" aria-pressed="true">Auto patrol</button>
+   <button class="chip" id="bGoal">Random goal</button>
+   <button class="chip" id="bMap">New map</button>
+   <button class="chip" id="bRays" aria-pressed="true">LiDAR rays</button>
+   <small>Click the grid to send the robot there.</small>
+  </div>
+ </div>
+</header>
+
+<section id="about"><div class="wrap about">
+ <div><h2>About</h2><div id="aboutText"></div></div>
+ <div class="idwrap">
+  <div class="flip"><div class="idcard" id="idcard">
+   <div class="face">
+    <div class="idhead"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7z"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg><span id="idTitle"></span></div>
+    <div class="photo">
+     <img id="photo" alt="Portrait" title="Click to change photo" hidden>
+     <button class="add" id="add" type="button"><svg width="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="9" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Add your photo</button>
+     <i class="scan"></i><span class="badge">IDENTITY SCAN</span>
+    </div>
+    <div class="fld"><small>ROBOTICS IDENTITY</small><div class="idname" id="idName"></div></div>
+    <div class="row" id="idFields"></div>
+    <div class="bars" id="bars"></div>
+   </div>
+   <div class="face rear">
+    <div class="idhead"><span>IDENTITY DECRYPTED</span></div>
+    <div class="fld"><small>NAME</small><div class="idname" id="idName2"></div></div>
+    <div class="fld"><small>FOCUS</small><b id="idFocus"></b></div>
+    <div class="fld"><small>PROJECTS</small><b id="idProj"></b></div>
+    <ul class="idlinks" id="idLinks"></ul>
+   </div>
+  </div></div>
+  <button class="hint" id="flipBtn" type="button" aria-pressed="false">Tap to decrypt identity</button>
+ </div>
+</div></section>
+<section id="projects"><div class="wrap"><h2>Projects</h2><div id="chips"></div><div id="cards"></div></div></section>
+<section id="skills"><div class="wrap"><h2>Skills</h2><div class="skills" id="skillList"></div></div></section>
+<section id="contact"><div class="wrap contact">
+ <div><h2>Contact</h2><p id="contactText"></p><ul class="links" id="links"></ul></div>
+ <form class="panel" id="mail">
+  <label>Your name<input id="fn" required autocomplete="name"></label>
+  <label>Message<textarea id="fm" rows="4" required></textarea></label>
+  <button class="btn fill" type="submit">Open in email app</button>
+ </form>
+</div></section>
+<footer><div class="wrap" id="foot"></div></footer>
+
+<script>
+/* ============ EDIT THIS PART: your details, projects, skills ============ */
+const CFG={
+ name:"Aflah Amani", initials:"AA",
+ role:"Embedded systems and robotics",
+ lead:"I build robots with ESP32 control: a legged-and-wheeled crawler, and a warehouse robot that picks items by quantity.",
+ about:[
+  "I build robots that move and do real work. My projects combine legs, wheels and a robotic arm, with ESP32 boards running the control.",
+  "My focus is embedded systems: electronics, C and C++ firmware, and the communication protocols that connect boards, sensors and motors."],
+ contact:"Open to internships, collaborations and questions about my projects.",
+ email:"aflahamani1970@gmail.com",
+ github:"https://github.com/Aflahamani",
+ linkedin:"https://www.linkedin.com/in/aflahamani",
+ photo:"photo.jpg", /* save your picture next to index.html under this name; or click the card photo to preview one */
+ card:{title:"ROBOTICS & EMBEDDED",fields:[["DISCIPLINE","Embedded"],["CONTROLLER","ESP32"],["SECTOR","Robotics"]]},
+ projects:[
+  {title:"MAK: Multi-terrain Autonomous Krawler",tags:["Hardware","Robotics"],desc:"A quadruped robot that moves on both legs and wheels: four legs and two wheels. Servos drive the legs and DC gear motors drive the wheels. An ESP32 is the main brain, and a joystick connected to another ESP32 controls it.",stack:["ESP32","Servos","DC gear motors","Joystick control"]},
+  {title:"Warehouse robot",tags:["Hardware","Robotics"],desc:"A robot that navigates to a particular item in a warehouse and picks the quantity you ask for.",stack:["Line following","4-DOF robotic arm","ESP32","Raspberry Pi"]}],
+ skills:[
+  {group:"Embedded systems",items:["C","C++"]},
+  {group:"Electronics",items:["Analog","Digital"]},
+  {group:"Embedded hardware",sub:"Communication protocols",items:["I2C","UART","SPI","RS485"]},
+  {group:"Robotics",items:["Nodes","Publishers","Subscribers","Topics"]}]
+};
+/* ============ Page builder (you can leave this alone at first) ============ */
+const $=s=>document.querySelector(s);
+function h(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+document.title=CFG.name+" | Robotics portfolio";
+$("#brand").textContent=CFG.initials;$("#name").textContent=CFG.name;$("#role").textContent=CFG.role;$("#lead").textContent=CFG.lead;
+CFG.about.forEach(t=>$("#aboutText").append(h("p",0,t)));
+$("#contactText").textContent=CFG.contact;
+[["Email",CFG.email,"mailto:"+CFG.email],["GitHub",CFG.github.replace("https://",""),CFG.github],["LinkedIn",CFG.linkedin.replace("https://www.",""),CFG.linkedin]].forEach(([k,v,u])=>{
+ const li=h("li"),a=h("a",0,k+": "+v);a.href=u;li.append(a);$("#links").append(li);const l2=h("li"),a2=h("a",0,v);a2.href=u;a2.onclick=e=>e.stopPropagation();l2.append(a2);$("#idLinks").append(l2)});
+$("#foot").textContent="© "+new Date().getFullYear()+" "+CFG.name;
+
+const chips=$("#chips"),cards=$("#cards");
+function showProjects(f){cards.replaceChildren();
+ CFG.projects.filter(p=>f==="All"||p.tags.includes(f)).forEach(p=>{
+  const c=h("article","card panel"),s=h("div","stack");
+  p.stack.forEach(t=>s.append(h("span",0,t)));
+  c.append(h("span","cat",p.tags.join(", ")),h("h3",0,p.title),h("p",0,p.desc),s);cards.append(c)});
+ chips.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.textContent===f))}
+if(CFG.projects.length>3)["All",...new Set(CFG.projects.flatMap(p=>p.tags))].forEach(t=>{const b=h("button","chip",t);b.onclick=()=>showProjects(t);chips.append(b)});
+showProjects("All");
+
+CFG.skills.forEach(g=>{const c=h("div","group panel"),st=h("div","stack");
+ g.items.forEach(t=>st.append(h("span",0,t)));
+ c.append(h("h3",0,g.group));if(g.sub)c.append(h("p","sub",g.sub));c.append(st);$("#skillList").append(c)});
+
+/* ---- ID card: front, back, flip, photo ---- */
+let hv=0;for(const ch of CFG.name)hv=(Math.imul(hv,31)+ch.charCodeAt(0))>>>0;
+const hash=hv.toString(16).padStart(8,"0").slice(0,6);
+$("#idTitle").textContent=CFG.card.title;
+$("#idName").textContent=$("#idName2").textContent=CFG.name.toUpperCase();
+$("#idFocus").textContent=CFG.role;$("#idProj").textContent=String(CFG.projects.length);
+[...CFG.card.fields,["ID HASH",hash]].forEach(([k,v])=>{const f=h("div","fld");f.append(h("small",0,k),h("b",0,v));$("#idFields").append(f)});
+for(let i=0,r=hv;i<36;i++){r=(Math.imul(r,1103515245)+12345)>>>0;const b=h("i");b.style.width=(1+r%4)+"px";$("#bars").append(b)}
+const card=$("#idcard"),fb=$("#flipBtn");
+function flip(){const on=card.classList.toggle("back");fb.setAttribute("aria-pressed",on);fb.textContent=on?"Tap to flip back":"Tap to decrypt identity"}
+card.onclick=flip;fb.onclick=flip;
+const img=$("#photo"),add=$("#add"),pick=h("input");pick.type="file";pick.accept="image/*";
+img.alt="Portrait of "+CFG.name;
+function showPhoto(src){img.onload=()=>{img.hidden=false;add.hidden=true};img.src=src}
+showPhoto(CFG.photo);  /* if the file is missing, the "Add your photo" button stays */
+add.onclick=img.onclick=e=>{e.stopPropagation();pick.click()};
+pick.onchange=()=>{if(pick.files[0])showPhoto(URL.createObjectURL(pick.files[0]))};
+$("#mail").onsubmit=e=>{e.preventDefault();
+ location.href="mailto:"+CFG.email+"?subject="+encodeURIComponent("Hello from "+$("#fn").value)+"&body="+encodeURIComponent($("#fm").value)};
+
+/* ============ Robot simulation: grid map, A* path planning, differential-drive style motion ============ */
+const cv=$("#sim"),cx=cv.getContext("2d"),C=24,R=15;
+let W,cell,grid,bot,goal,path=[],state="idle",wait=0,rays=true,
+ auto=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+const free=(x,y)=>x>=0&&y>=0&&x<C&&y<R&&!grid[y][x];
+function size(){const d=devicePixelRatio||1;W=cv.clientWidth;cv.width=W*d;cv.height=W*R/C*d;cx.setTransform(d,0,0,d,0,0);cell=W/C}
+function newMap(){
+ grid=Array.from({length:R},()=>Array(C).fill(0));
+ for(let i=0;i<10;i++){const x=2+Math.random()*(C-4)|0,y=1+Math.random()*(R-2)|0,n=2+Math.random()*3|0,hz=Math.random()<.5;
+  for(let k=0;k<n;k++){const a=hz?x+k:x,b=hz?y:y+k;if(a<C-1&&b<R-1)grid[b][a]=1}}
+ for(let y=0;y<4;y++)for(let x=0;x<4;x++)grid[y][x]=0;
+ bot={x:1.5,y:1.5,th:0};goal=null;path=[];state="idle";wait=0}
+function astar(s,g){
+ const key=(x,y)=>y*C+x,open=[{x:s[0],y:s[1],g:0,f:0,p:null}],best={[key(s[0],s[1])]:0};
+ while(open.length){open.sort((a,b)=>a.f-b.f);const n=open.shift();
+  if(n.x===g[0]&&n.y===g[1]){const r=[];for(let q=n;q;q=q.p)r.unshift([q.x+.5,q.y+.5]);return r}
+  for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){
+   const x=n.x+dx,y=n.y+dy;if(!free(x,y))continue;
+   const gg=n.g+1,k=key(x,y);if(best[k]!==undefined&&best[k]<=gg)continue;best[k]=gg;
+   open.push({x,y,g:gg,f:gg+Math.abs(x-g[0])+Math.abs(y-g[1]),p:n})}}
+ return null}
+function setGoal(x,y){
+ if(!free(x,y)){state="blocked cell";return false}
+ const p=astar([bot.x|0,bot.y|0],[x,y]);
+ if(!p){state="no path";return false}
+ goal=[x,y];path=p.slice(1);state="navigating";return true}
+function randomGoal(){for(let i=0;i<40;i++)if(setGoal(Math.random()*C|0,Math.random()*R|0)&&path.length>4)return}
+function step(dt){
+ if(path.length){
+  const t=path[0],dx=t[0]-bot.x,dy=t[1]-bot.y,d=Math.hypot(dx,dy);
+  let e=Math.atan2(dy,dx)-bot.th;e=Math.atan2(Math.sin(e),Math.cos(e));
+  bot.th+=Math.max(-5*dt,Math.min(5*dt,e));            /* turn toward the next waypoint */
+  if(Math.abs(e)<.35){const v=Math.min(d,4.5*dt);bot.x+=Math.cos(bot.th)*v;bot.y+=Math.sin(bot.th)*v}
+  if(d<.12){path.shift();if(!path.length){state="goal reached";wait=1.2}}
+ }else if(auto&&(wait-=dt)<=0)randomGoal()}
+function draw(){
+ cx.clearRect(0,0,W,W*R/C);
+ cx.lineWidth=1;cx.strokeStyle="rgba(66,217,255,.08)";cx.beginPath();
+ for(let x=0;x<=C;x++){cx.moveTo(x*cell,0);cx.lineTo(x*cell,R*cell)}
+ for(let y=0;y<=R;y++){cx.moveTo(0,y*cell);cx.lineTo(W,y*cell)}
+ cx.stroke();
+ cx.fillStyle="#17394d";
+ for(let y=0;y<R;y++)for(let x=0;x<C;x++)if(grid[y][x])cx.fillRect(x*cell+1,y*cell+1,cell-2,cell-2);
+ if(rays){cx.strokeStyle="rgba(66,217,255,.22)";cx.beginPath();
+  for(let i=0;i<48;i++){const a=bot.th+i*Math.PI/24;let r=0;
+   while(r<6){const x=bot.x+Math.cos(a)*r,y=bot.y+Math.sin(a)*r;if(x<0||y<0||!free(x|0,y|0))break;r+=.1}
+   cx.moveTo(bot.x*cell,bot.y*cell);cx.lineTo((bot.x+Math.cos(a)*r)*cell,(bot.y+Math.sin(a)*r)*cell)}
+  cx.stroke()}
+ cx.strokeStyle="#ffb347";cx.lineWidth=2;
+ if(path.length){cx.setLineDash([5,5]);cx.beginPath();cx.moveTo(bot.x*cell,bot.y*cell);path.forEach(p=>cx.lineTo(p[0]*cell,p[1]*cell));cx.stroke();cx.setLineDash([])}
+ if(goal){cx.beginPath();cx.arc((goal[0]+.5)*cell,(goal[1]+.5)*cell,cell*.32,0,7);cx.stroke()}
+ cx.save();cx.translate(bot.x*cell,bot.y*cell);cx.rotate(bot.th);cx.fillStyle="#42d9ff";cx.beginPath();
+ cx.moveTo(cell*.42,0);cx.lineTo(-cell*.3,cell*.3);cx.lineTo(-cell*.3,-cell*.3);cx.closePath();cx.fill();cx.restore()}
+function readout(){
+ $("#rx").textContent=bot.x.toFixed(2);$("#ry").textContent=bot.y.toFixed(2);
+ $("#rt").textContent=Math.atan2(Math.sin(bot.th),Math.cos(bot.th)).toFixed(2);$("#rs").textContent=state}
+let last=0;
+function loop(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;step(dt);draw();readout();requestAnimationFrame(loop)}
+cv.addEventListener("click",e=>{const r=cv.getBoundingClientRect();setGoal((e.clientX-r.left)/r.width*C|0,(e.clientY-r.top)/r.height*R|0)});
+function toggle(btn,get,set){btn.onclick=()=>{set(!get());btn.setAttribute("aria-pressed",get())}}
+toggle($("#bAuto"),()=>auto,v=>auto=v);toggle($("#bRays"),()=>rays,v=>rays=v);
+$("#bAuto").setAttribute("aria-pressed",auto);
+$("#bGoal").onclick=randomGoal;$("#bMap").onclick=newMap;
+addEventListener("resize",size);
+size();newMap();requestAnimationFrame(loop);
+</script>
+</body>
+</html>
